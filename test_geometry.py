@@ -57,6 +57,15 @@ class TestGeometry(unittest.TestCase):
         self.assertAlmostEqual(res.volume, 80.0)
         self.assertGreater(res.surface_area, 32.0)
 
+    def test_volume_to_liters(self) -> None:
+        self.assertAlmostEqual(geometry.volume_to_liters(1.0, "dm"), 1.0)
+        self.assertAlmostEqual(geometry.volume_to_liters(1000.0, "cm"), 1.0)
+        self.assertAlmostEqual(geometry.volume_to_liters(1_000_000.0, "mm"), 1.0)
+        self.assertAlmostEqual(geometry.volume_to_liters(1.0, "m"), 1000.0)
+        val, unit = geometry.format_capacity(0.25)
+        self.assertAlmostEqual(val, 250.0)
+        self.assertEqual(unit, "mL")
+
     def test_validation_errors(self) -> None:
         with self.assertRaises(ValueError):
             geometry.calc_cube(0)
